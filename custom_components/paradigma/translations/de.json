@@ -36,20 +36,6 @@
     }
   },
   "entity": {
-    "number": {
-      "setpoint_flow_hk1": {
-        "name": "Soll-Vorlauf HK1"
-      },
-      "setpoint_flow_hk2": {
-        "name": "Soll-Vorlauf HK2"
-      },
-      "setpoint_buffer_top": {
-        "name": "Soll Puffer Oben"
-      },
-      "setpoint_boiler": {
-        "name": "Soll Kessel"
-      }
-    },
     "switch": {
       "dhw_enable": {
         "name": "Warmwasser Freigabe"
@@ -58,86 +44,95 @@
         "name": "Zirkulation Freigabe"
       }
     },
-    "water_heater": {
-      "dhw": {
-        "name": "Warmwasser Sollwert"
-      }
-    },
     "sensor": {
-      "outdoor_temp": {
-        "name": "Außentemperatur"
-      },
-      "flow_hk1": {
-        "name": "Vorlauf HK1"
-      },
-      "return_hk1": {
-        "name": "Rücklauf HK1"
-      },
-      "dhw_temp": {
-        "name": "Warmwasser Temperatur"
-      },
-      "buffer_top": {
-        "name": "Puffer Oben"
-      },
-      "buffer_bottom": {
-        "name": "Puffer Unten"
-      },
-      "circ_return_temp": {
-        "name": "Rücklauf Zirkulation"
-      },
-      "room_temp_hk1": {
-        "name": "Raumtemperatur HK1"
-      },
-      "room_temp_hk2": {
-        "name": "Raumtemperatur HK2"
-      },
       "boiler_flow": {
         "name": "Kessel Vorlauf"
-      },
-      "boiler_return": {
-        "name": "Kessel Rücklauf"
       },
       "boiler_hours": {
         "name": "Kessel Betriebsstunden"
       },
+      "boiler_return": {
+        "name": "Kessel Rücklauf"
+      },
       "boiler_starts": {
         "name": "Kessel Starts"
       },
-      "wood_flow": {
-        "name": "Holz Vorlauf"
+      "buffer_bottom": {
+        "name": "Puffer Unten"
       },
-      "wood_return": {
-        "name": "Holz Rücklauf"
+      "buffer_top": {
+        "name": "Puffer Oben"
       },
-      "wood_buffer_top": {
-        "name": "Holz Puffer Oben"
-      },
-      "pellet_hours": {
-        "name": "Pellet Betriebsstunden"
-      },
-      "pellet_starts": {
-        "name": "Pelletkessel Starts"
-      },
-      "flow_hk2": {
-        "name": "Vorlauf HK2"
-      },
-      "return_hk2": {
-        "name": "Rücklauf HK2"
+      "circ_return_temp": {
+        "name": "Rücklauf Zirkulation"
       },
       "collector_temp": {
         "name": "Kollektortemperatur"
       },
-      "solar_power": {
-        "name": "Solar Leistung"
+      "dhw_setpoint": {
+        "name": "Warmwasser Sollwert"
       },
-      "solar_day": {
-        "name": "Solar Tagesertrag"
+      "dhw_temp": {
+        "name": "Warmwasser Temperatur"
       },
-      "solar_total": {
-        "name": "Solar Gesamtertrag"
+      "ems_grid_limit": {
+        "name": "Netzlimit"
       },
-      "pool_temp": {
-        "name": "Pool Temperatur"
+      "ems_heater_power": {
+        "name": "Heizstab Leistung"
+      },
+      "ems_hp_power": {
+        "name": "Wärmepumpen Leistung"
+      },
+      "ems_model_id": {
+        "name": "EMS Model ID"
+      },
+      "ems_pv_surplus": {
+        "name": "PV-Überschuss"
+      },
+      "ems_sw_version": {
+        "name": "EMS Software Version"
+      },
+      "ems_tariff": {
+        "name": "Wärmepumpen-Tarif",
+        "state": {
+          "no_tariff": "Normaltarif",
+          "high_tariff": "Hochtarif / Sperre",
+          "low_tariff": "Niedertarif / Freigabe"
+        }
+      },
+      "error_code": {
+        "name": "Störcode Heizungsregler",
+        "state": {
+          "no_error": "Keine Störung"
+        }
+      },
+      "flow_hk1": {
+        "name": "Vorlauf HK1"
+      },
+      "flow_hk2": {
+        "name": "Vorlauf HK2"
+      },
+      "heat_circ": {
+        "name": "Wärmemenge Zirkulation"
+      },
+      "heat_dhw": {
+        "name": "Wärmemenge Trinkwasser"
+      },
+      "limit_flow_hk1": {
+        "name": "Max. Vorlauf HK1"
+      },
+      "limit_flow_hk2": {
+        "name": "Max. Vorlauf HK2"
+      },
+      "outdoor_temp": {
+        "name": "Außentemperatur"
+      },
+      "pellet_consumption": {
+        "name": "Pelletverbrauch"
+      },
+      "pellet_hours": {
+        "name": "Pellet Betriebsstunden"
       },
       "pool_flow": {
         "name": "Pool Vorlauf"
@@ -145,13 +140,62 @@
       "pool_return": {
         "name": "Pool Rücklauf"
       },
+      "pool_temp": {
+        "name": "Pool Temperatur"
+      },
+      "return_hk1": {
+        "name": "Rücklauf HK1"
+      },
+      "return_hk2": {
+        "name": "Rücklauf HK2"
+      },
+      "room_temp_hk1": {
+        "name": "Raumtemperatur HK1"
+      },
+      "room_temp_hk2": {
+        "name": "Raumtemperatur HK2"
+      },
+      "setpoint_flow_hk1": {
+        "name": "Soll-Vorlauf HK1"
+      },
+      "setpoint_flow_hk2": {
+        "name": "Soll-Vorlauf HK2"
+      },
+      "solar_day": {
+        "name": "Solar Tagesertrag"
+      },
       "solar_outdoor_temp": {
         "name": "Außentemperatur Kollektor"
       },
-      "error_code": {
-        "name": "Störcode Heizungsregler",
+      "solar_power": {
+        "name": "Solar Leistung"
+      },
+      "solar_total": {
+        "name": "Solar Gesamtertrag"
+      },
+      "status_boiler": {
+        "name": "Status Kessel",
         "state": {
-          "no_error": "Keine Störung"
+          "off": "Aus",
+          "on": "An",
+          "on_heating": "An für Heizkreis",
+          "loading_buffer": "Lädt Puffer",
+          "blocked": "Gesperrt",
+          "cooling_hp": "Kühlung WP",
+          "ww_prep": "WW Bereitung"
+        }
+      },
+      "status_circ": {
+        "name": "Status Zirkulation",
+        "state": {
+          "unused": "Nicht verwendet",
+          "runon": "Nachlauf",
+          "blocked": "Gesperrt",
+          "off": "Aus",
+          "blocked_sensor": "Gesperrt (Fühler)",
+          "on": "An",
+          "frost": "Frostschutz",
+          "blocked_smarthome": "Sperre SmartHome"
         }
       },
       "status_hk1": {
@@ -192,6 +236,63 @@
           "control_system": "Leitsystem"
         }
       },
+      "status_pellet": {
+        "name": "Status Pelletsofen",
+        "state": {
+          "off": "Aus",
+          "standby": "Standby",
+          "ignition": "Anheizen",
+          "burning": "Leistungsbrand",
+          "test": "Test Abgasklappe",
+          "runon": "Nachlauf",
+          "cleaning": "Reinigung",
+          "error": "Störung",
+          "unknown": "Unbekannt"
+        }
+      },
+      "status_pool": {
+        "name": "Status Pool",
+        "state": {
+          "no_extension": "Keine Erweiterung",
+          "off": "Aus",
+          "blocked": "Gesperrt",
+          "warm_enough": "Warm genug",
+          "frost": "Frostschutz",
+          "heating_normal": "Aufheizen Normal",
+          "heating_comfort": "Aufheizen Komfort",
+          "solar_excess": "Solarer Überschuss",
+          "blocked_buffer_cold": "Gesperrt (Puffer kalt)",
+          "blocked_ww_prio": "Gesperrt (WW Vorrang)",
+          "cooling": "Kühlen"
+        }
+      },
+      "status_solar": {
+        "name": "Status Solar",
+        "state": {
+          "waiting": "Wartet",
+          "frost": "Frostschutz",
+          "push": "Anschieben",
+          "delay": "Einschaltverzögerung",
+          "loading": "Ladung läuft",
+          "storage_full": "Speicher voll",
+          "collector_overheat": "Kollektor überhitzt",
+          "manual": "Manuell",
+          "measuring": "Messung",
+          "emergency": "Notbetrieb"
+        }
+      },
+      "status_wood": {
+        "name": "Status Holzkessel",
+        "state": {
+          "off": "Aus",
+          "ignition": "Anheizen",
+          "burning": "Leistungsbrand",
+          "burnout": "Ausbrand",
+          "cooling": "Nachkühlen",
+          "shutdown": "Schaltet ab",
+          "pump_push": "Pumpe schiebt an"
+        }
+      },
       "status_ww": {
         "name": "Status Warmwasser",
         "state": {
@@ -211,114 +312,20 @@
           "blocked_smarthome": "Sperre durch SmartHome"
         }
       },
-      "status_circ": {
-        "name": "Status Zirkulation",
-        "state": {
-          "unused": "Nicht verwendet",
-          "runon": "Nachlauf",
-          "blocked": "Gesperrt",
-          "off": "Aus",
-          "blocked_sensor": "Gesperrt (Fühler)",
-          "on": "An",
-          "frost": "Frostschutz",
-          "blocked_smarthome": "Sperre SmartHome"
-        }
-      },
-      "status_solar": {
-        "name": "Status Solar",
-        "state": {
-          "waiting": "Wartet",
-          "frost": "Frostschutz",
-          "push": "Anschieben",
-          "delay": "Einschaltverzögerung",
-          "loading": "Ladung läuft",
-          "storage_full": "Speicher voll",
-          "collector_overheat": "Kollektor überhitzt",
-          "manual": "Manuell",
-          "measuring": "Messung",
-          "emergency": "Notbetrieb"
-        }
-      },
-      "status_pool": {
-        "name": "Status Pool",
-        "state": {
-          "no_extension": "Keine Erweiterung",
-          "off": "Aus",
-          "blocked": "Gesperrt",
-          "warm_enough": "Warm genug",
-          "frost": "Frostschutz",
-          "heating_normal": "Aufheizen Normal",
-          "heating_comfort": "Aufheizen Komfort",
-          "solar_excess": "Solarer Überschuss",
-          "blocked_buffer_cold": "Gesperrt (Puffer kalt)",
-          "blocked_ww_prio": "Gesperrt (WW Vorrang)",
-          "cooling": "Kühlen"
-        }
-      },
-      "status_boiler": {
-        "name": "Status Kessel",
-        "state": {
-          "off": "Aus",
-          "on": "An",
-          "on_heating": "An für Heizkreis",
-          "loading_buffer": "Lädt Puffer",
-          "blocked": "Gesperrt",
-          "cooling_hp": "Kühlung WP",
-          "ww_prep": "WW Bereitung"
-        }
-      },
-      "status_wood": {
-        "name": "Status Holzkessel",
-        "state": {
-          "off": "Aus",
-          "ignition": "Anheizen",
-          "burning": "Leistungsbrand",
-          "burnout": "Ausbrand",
-          "cooling": "Nachkühlen",
-          "shutdown": "Schaltet ab",
-          "pump_push": "Pumpe schiebt an"
-        }
-      },
-      "status_pellet": {
-        "name": "Status Pelletsofen",
-        "state": {
-          "off": "Aus",
-          "standby": "Standby",
-          "ignition": "Anheizen",
-          "burning": "Leistungsbrand",
-          "test": "Test Abgasklappe",
-          "runon": "Nachlauf",
-          "cleaning": "Reinigung",
-          "error": "Störung",
-          "unknown": "Unbekannt"
-        }
+      "target_boiler": {
+        "name": "Kesselsolltemperatur"
       },
       "target_buffer_top": {
         "name": "Solltemperatur Puffer oben"
       },
-      "target_boiler": {
-        "name": "Kesselsolltemperatur"
+      "wood_buffer_top": {
+        "name": "Holz Puffer Oben"
       },
-      "heat_dhw": {
-        "name": "Wärmemenge Trinkwasser"
+      "wood_flow": {
+        "name": "Holz Vorlauf"
       },
-      "heat_circ": {
-        "name": "Wärmemenge Zirkulation"
-      },
-      "pellet_consumption": {
-        "name": "Pelletverbrauch"
-      },
-      "ems_hp_power": {
-        "name": "Wärmepumpen Leistung"
-      },
-      "ems_heater_power": {
-        "name": "Heizstab Leistung"
-      },
-      "ems_model_id": {
-        "name": "EMS Model ID"
-      },
-      "ems_sw_version": {
-        "name": "EMS Software Version"
+      "wood_return": {
+        "name": "Holz Rücklauf"
       }
     }
   }

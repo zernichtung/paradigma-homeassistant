@@ -1,4 +1,10 @@
-"""Paradigma Modbus Hub with Auto-Reconnect."""
+"""Paradigma Modbus Hub with Auto-Reconnect.
+
+Read-only by design: this integration monitors the heating system and must not
+change anything on it, so there are deliberately no write methods here. The
+controller regulates itself. Do not add write_register/write_coil back without
+the owner of the installation asking for it.
+"""
 import logging
 import threading
 from time import monotonic
@@ -76,43 +82,3 @@ class ParadigmaHub:
     def read_coils(self, address, count, slave=None):
         res = self._read_modbus("read_coils", address, count, slave)
         return res.bits if res else None
-
-    def write_register(self, address, value, slave=None):
-        target_slave = slave if slave is not None else self._slave_id
-        with self._lock:
-            if not self._check_reconnect(): return False
-            try:
-                try:
-                    res = self._client.write_registers(address=address, values=[value], device_id=target_slave)
-                except TypeError:
-                    try:
-                        res = self._client.write_registers(address, [value], slave=target_slave)
-                    except TypeError:
-                        res = self._client.write_registers(address, [value], unit=target_slave)
-                
-                if getattr(res, "isError", lambda: True)(): return False
-                return True
-            except Exception as e:
-                _LOGGER.error(f"Fehler beim Schreiben (Register {address}): {e}")
-                self._client.close()
-                return False
-
-    def write_coil(self, address, value, slave=None):
-        target_slave = slave if slave is not None else self._slave_id
-        with self._lock:
-            if not self._check_reconnect(): return False
-            try:
-                try:
-                    res = self._client.write_coil(address, value, device_id=target_slave)
-                except TypeError:
-                    try:
-                        res = self._client.write_coil(address, value, slave=target_slave)
-                    except TypeError:
-                        res = self._client.write_coil(address, value, unit=target_slave)
-                
-                if getattr(res, "isError", lambda: True)(): return False
-                return True
-            except Exception as e:
-                _LOGGER.error(f"Fehler beim Schreiben (Coil {address}): {e}")
-                self._client.close()
-                return False

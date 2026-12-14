@@ -18,6 +18,16 @@
 > wie das Original unter der GPL-3.0. Es ist **nicht** das Original; Fehler dieser Kopie
 > bitte nicht im Original-Repo melden. Die Änderungen stehen in [CHANGES.md](CHANGES.md).
 
+> [!IMPORTANT]
+> **This copy is read-only / Diese Kopie arbeitet ausschließlich lesend.**
+> It monitors the heating system and never writes to it: the Modbus hub has no write
+> methods, and the `number`, `select` and `water_heater` platforms are removed. The two
+> switch entities only display coil state.
+>
+> Sie überwacht die Anlage und schreibt nichts: der Modbus-Hub hat keine Schreibmethoden,
+> die Plattformen `number`, `select` und `water_heater` sind entfernt. Die beiden
+> Switch-Entitäten zeigen nur den Zustand der Coils an.
+
 > [!TIP]
 > **Installation:** add this repository as a *custom repository* in HACS / Marketplace
 > (category: Integration) — see below. Do not install the upstream `Paradigma`
@@ -54,19 +64,18 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
     * **Heating Circuit 2 (HK2):** Flow/Return, Room Temp, Status.
     * **Boiler (Gas/Oil):** Flow/Return, Operation Hours, Starts, Status.
     * **Wood/Pellet (e.g. PELEO):** Flow/Return, Buffer Top, Pellet Consumption, Operation Hours, Detailed Status messages (e.g., "Burnout", "Ignition").
-    * **Heat Pump / EMS:** Current Heat Pump Power, Heater Rod Power, PV Surplus (Write), Grid Limit (Write), Tariff Control (Select), Model ID, Software Version.
+    * **Heat Pump / EMS:** Current Heat Pump Power, Heater Rod Power, PV Surplus, Grid Limit, Tariff, Model ID, Software Version.
     * **Pool:** Temp, Flow/Return, Status.
     * **Room Sensors:** Room temperatures for HK1 and HK2.
     * **SystaExpresso (Fresh water):** Heat quantity for DHW and Circulation.
 
-#### 🎛️ Controls (Read/Write)
-- **Heating Circuits:** Set target **Flow Temperature** (Vorlauf) via Number entities for HK1 and HK2. (Max limits are dynamically fetched from the controller).
-- **Domestic Hot Water:** Set target water temperature and toggle On/Off via a **Water Heater** entity.
-- **Heat Pump Tariffs:** Select the current Heat Pump Tariff (Normal, High/Block, Low/Release) via a Select entity.
+#### 🎛️ Setpoints (Read-Only)
+- **Heating Circuits:** target flow temperature for HK1 and HK2, plus the upper limits configured in the controller.
+- **Domestic Hot Water:** DHW setpoint, plus the read-only target values for buffer top and boiler.
+- **Heat Pump:** PV surplus, grid limit and the current tariff.
 
-#### 🔘 Switches
-- **DHW Enable:** Enable/Disable hot water preparation globally.
-- **Circulation Enable:** Enable/Disable circulation pump globally.
+#### 🔘 State Displays
+- **DHW Enable** and **Circulation Enable** show the state of the corresponding coils. They cannot switch anything.
 
 ### Installation as a custom repository
 
@@ -120,19 +129,18 @@ Die Integration verbindet sich mit dem Heizungsregler (Unit ID 1 & Unit ID 2) un
     * **Heizkreis 2 (HK2):** Vorlauf/Rücklauf, Raumtemperatur, Status.
     * **Kessel (Gas/Öl):** Vorlauf/Rücklauf, Betriebsstunden, Starts, Status.
     * **Holz/Pellets (z.B. PELEO):** Vorlauf/Rücklauf, Puffer Oben, Pelletverbrauch (kg), Betriebsstunden, Detaillierter Status (z.B. "Ausbrand", "Anheizen").
-    * **Wärmepumpe / EMS:** Aktuelle Wärmepumpen-Leistung, Heizstab-Leistung, PV-Überschuss (Schreiben), Netzlimit (Schreiben), Tarif-Steuerung (Auswahl), Model-ID, Software-Version.
+    * **Wärmepumpe / EMS:** Aktuelle Wärmepumpen-Leistung, Heizstab-Leistung, PV-Überschuss, Netzlimit, Tarif, Model-ID, Software-Version.
     * **Pool:** Temp, Vorlauf/Rücklauf, Status.
     * **Raumfühler:** Raumtemperaturen für HK1 und HK2 (falls Fernbedienung vorhanden).
     * **SystaExpresso (Frischwasser):** Wärmemengen-Zähler für Trinkwasser und Zirkulation.
 
-#### 🎛️ Steuerung (Lesen/Schreiben)
-- **Heizkreise:** Einstellen der **Soll-Vorlauftemperatur** über Zahlen-Entitäten (Number) für HK1 und HK2. (Die maximal erlaubten Werte werden dynamisch aus dem Regler ausgelesen).
-- **Warmwasser:** Einstellen der Warmwasser-Solltemperatur und An/Aus über eine **Wassererwärmer** (Water Heater) Entität.
-- **Wärmepumpen-Tarife:** Auswahl des aktuellen Wärmepumpen-Tarifs (Normal, Hochtarif/Sperre, Niedertarif/Freigabe) über eine Select-Entität.
+#### 🎛️ Sollwerte (nur Lesen)
+- **Heizkreise:** Soll-Vorlauftemperatur für HK1 und HK2 sowie die im Regler hinterlegten Maximalwerte.
+- **Warmwasser:** Warmwasser-Sollwert sowie die Zielwerte für Puffer Oben und Kessel.
+- **Wärmepumpe:** PV-Überschuss, Netzlimit und aktueller Tarif.
 
-#### 🔘 Schalter
-- **Warmwasser Freigabe:** Ein-/Ausschalten der Warmwasserbereitung (DHW Enable).
-- **Zirkulation Freigabe:** Ein-/Ausschalten der Zirkulationspumpe (Circ Enable).
+#### 🔘 Zustandsanzeigen
+- **Warmwasser Freigabe** und **Zirkulation Freigabe** zeigen den Zustand der jeweiligen Coils an. Schalten können sie nicht.
 
 ### Installation als Custom Repository
 

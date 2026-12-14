@@ -46,6 +46,9 @@ STATUS_SOLAR = {
     7: "manual", 8: "measuring", 9: "emergency" 
 }
 
+# Moved here from the removed select platform (read-only now)
+STATUS_TARIFF = { 0: "no_tariff", 1: "high_tariff", 2: "low_tariff" }
+
 STATUS_WOOD = { 0: "off", 1: "ignition", 2: "burning", 3: "burnout", 4: "off", 5: "cooling", 6: "shutdown", 7: "pump_push" }
 STATUS_PELLET = { 0: "off", 1: "standby", 2: "ignition", 3: "burning", 4: "test", 5: "runon", 6: "cleaning", 7: "error", 8: "unknown" }
 
@@ -65,6 +68,14 @@ SENSOR_DEFINITIONS = [
     # Read-Only Target Setpoints (Moved from number.py)
     ("target_buffer_top", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 44, None, 1),
     ("target_boiler", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 45, None, 1),
+
+    # Setpoints and limits. These were writable number / water_heater entities
+    # upstream; this copy only reads them.
+    ("setpoint_flow_hk1", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 2, None, 1),
+    ("setpoint_flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 3, CONF_HK2, 1),
+    ("dhw_setpoint", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 8, None, 1),
+    ("limit_flow_hk1", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 10, None, 1),
+    ("limit_flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 11, CONF_HK2, 1),
 
     # Heat Quantities (SystaExpresso)
     ("heat_dhw", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY, 1.0, "holding_32", 23, None, 1),
@@ -104,6 +115,9 @@ SENSOR_DEFINITIONS = [
     ("ems_heater_power", UnitOfPower.WATT, SensorDeviceClass.POWER, 1.0, "holding", 7, CONF_EMS, 2),
     ("ems_model_id", None, None, 1.0, "holding", 4, CONF_EMS, 2),
     ("ems_sw_version", None, None, 1.0, "holding_32", 5, CONF_EMS, 2),
+    ("ems_pv_surplus", UnitOfPower.WATT, SensorDeviceClass.POWER, 1.0, "holding", 0, CONF_EMS, 2),
+    ("ems_grid_limit", UnitOfPower.WATT, SensorDeviceClass.POWER, 1.0, "holding", 3, CONF_EMS, 2),
+    ("ems_tariff", None, None, 1, "holding_status_tariff", 2, CONF_EMS, 2),
 
     # Status / Errors
     ("error_code", None, None, 1, "holding", 12, None, 1),
@@ -179,6 +193,7 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         if "status_wood" in self._type: return STATUS_WOOD.get(raw, str(raw))
         if "status_pellet" in self._type: return STATUS_PELLET.get(raw, str(raw))
         if "status_pool" in self._type: return STATUS_POOL.get(raw, str(raw))
+        if "status_tariff" in self._type: return STATUS_TARIFF.get(raw, str(raw))
 
         if self._unit == UnitOfTemperature.CELSIUS:
              if raw > 32767: raw -= 65536

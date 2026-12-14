@@ -6,6 +6,29 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-14 — read-only: the integration can no longer write
+
+Requested by the owner of the installation: the controller regulates itself, this
+integration is for monitoring only and must not be able to change anything.
+
+- `hub.py`: `write_register()` and `write_coil()` are **removed**, not just unused.
+  There is no code path left that could reach the controller with a write, and a
+  future change cannot accidentally reintroduce one without adding them back.
+- `number.py`, `select.py` and `water_heater.py` are deleted; `PLATFORMS` is now
+  `[SENSOR, SWITCH]`. Everything they displayed is kept as read-only sensors:
+  flow setpoints HK1/HK2 (holding 2/3), their upper limits (holding 10/11), the DHW
+  setpoint (holding 8), and for the heat pump PV surplus, grid limit and tariff
+  (unit 2, holding 0/3/2). The tariff keeps its clear-text mapping.
+- `switch.py` only displays the state of coils 4 and 6 now. `async_turn_on` and
+  `async_turn_off` raise with an explanation instead of writing.
+- Translations: the names of the removed entities moved into the `sensor` section,
+  the heat pump tariff finally has one (upstream had no `select` translation at all),
+  and `strings.json` was brought back in line with `translations/en.json`, which had
+  drifted apart upstream.
+
+Register coverage is unchanged at 63 addresses in 6 block reads — the setpoints were
+being read before as well, just by writable entities.
+
 ## 2026-12-14 — water heater reports its real state
 
 Measured against the controller (192.168.178.155): while DHW is disabled, coil 4
