@@ -36,7 +36,7 @@
     }
   },
   "entity": {
-    "switch": {
+    "binary_sensor": {
       "dhw_enable": {
         "name": "Warmwasser Freigabe"
       },

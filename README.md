@@ -21,12 +21,12 @@
 > [!IMPORTANT]
 > **This copy is read-only / Diese Kopie arbeitet ausschließlich lesend.**
 > It monitors the heating system and never writes to it: the Modbus hub has no write
-> methods, and the `number`, `select` and `water_heater` platforms are removed. The two
-> switch entities only display coil state.
+> methods, and the `number`, `select`, `switch` and `water_heater` platforms are removed.
+> The two enable coils are exposed as binary sensors.
 >
 > Sie überwacht die Anlage und schreibt nichts: der Modbus-Hub hat keine Schreibmethoden,
-> die Plattformen `number`, `select` und `water_heater` sind entfernt. Die beiden
-> Switch-Entitäten zeigen nur den Zustand der Coils an.
+> die Plattformen `number`, `select`, `switch` und `water_heater` sind entfernt. Die beiden
+> Freigabe-Coils erscheinen als Binärsensoren.
 
 > [!TIP]
 > **Installation:** add this repository as a *custom repository* in HACS / Marketplace
@@ -75,7 +75,7 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
 - **Heat Pump:** PV surplus, grid limit and the current tariff.
 
 #### 🔘 State Displays
-- **DHW Enable** and **Circulation Enable** show the state of the corresponding coils. They cannot switch anything.
+- **DHW Enable** and **Circulation Enable** are binary sensors showing the state of the corresponding coils.
 
 ### Installation as a custom repository
 

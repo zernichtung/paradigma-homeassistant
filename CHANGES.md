@@ -6,6 +6,31 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-14 - the two enable coils became binary sensors
+
+The `switch` platform is gone; `binary_sensor.py` takes its place and `PLATFORMS` is
+now `[SENSOR, BINARY_SENSOR]`. The switches were already display-only and raised an
+error on every click, which made them look broken rather than read-only. A binary
+sensor says what they are.
+
+- `binary_sensor.py`: `dhw_enable` (coil 4) and `circ_enable` (coil 6), same coil
+  addresses and the same `get_coil` lookup as before, without `async_turn_on` /
+  `async_turn_off`.
+- `switch.py` deleted, including `READ_ONLY_MESSAGE`, which has no caller left.
+- Translations: the `switch` block moved to `binary_sensor` unchanged in
+  `strings.json`, `translations/de.json` and `translations/en.json`.
+- The unique ids change from `<entry>_switch_<coil>` to `<entry>_<key>`, matching the
+  sensor platform. Entity ids move from `switch.*` to `binary_sensor.*`, so the two
+  old registry entries have to be deleted by hand once.
+
+Worth knowing when reading these two values: the vendor documentation describes both
+coils as commands a building management system *sets* ("Trinkwassererwaermung
+freigeben", "Trinkwasserzirkulation freigeben"), not as a report of what the plant is
+doing. A read-only integration never sets them, so they normally read off. The coils
+that do report hardware state are 0 to 3 and 8 ("Leitsystem aktiv", "Heizkreis 1/2/3
+vorhanden", "Schwimmbadheizkreis vorhanden"); they are fetched by the block but not
+exposed as entities.
+
 ## 2026-12-14 - fault codes of the heat generator and the solar controller
 
 The only fault sensor upstream provides is `error_code`, which reads holding 12.

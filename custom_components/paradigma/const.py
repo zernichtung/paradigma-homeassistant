@@ -16,5 +16,5 @@ CONF_BOILER = "boiler_installed"
 CONF_WOOD = "wood_installed"
 CONF_EMS = "ems_installed"
 
-# Read-only integration: sensors plus two switches that only display coil state.
-PLATFORMS = [Platform.SENSOR, Platform.SWITCH]
+# Read-only integration: sensors and binary sensors, no writable platform.
+PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]
