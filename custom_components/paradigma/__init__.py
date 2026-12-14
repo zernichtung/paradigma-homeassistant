@@ -3,6 +3,7 @@ import logging
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from .const import DOMAIN, PLATFORMS
+from .coordinator import ParadigmaCoordinator
 from .hub import ParadigmaHub
 
 _LOGGER = logging.getLogger(__name__)
@@ -11,7 +12,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Set up Paradigma from a config entry."""
     hass.data.setdefault(DOMAIN, {})
 
-    # The config flow and hub setup goes here
     hub = ParadigmaHub(
         hass,
         entry.data["name"],
@@ -20,9 +20,14 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         entry.data.get("slave_id", 1)
     )
 
-    hass.data[DOMAIN][entry.entry_id] = hub
+    # One coordinator feeds every platform, so the controller is polled once
+    # per cycle instead of once per entity.
+    coordinator = ParadigmaCoordinator(hass, entry, hub)
+    await coordinator.async_config_entry_first_refresh()
+
+    hass.data[DOMAIN][entry.entry_id] = coordinator
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-    
+
     # Reload when options change
     entry.async_on_unload(entry.add_update_listener(update_listener))
 
@@ -32,8 +37,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     """Unload a config entry."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
-        hub = hass.data[DOMAIN].pop(entry.entry_id)
-        await hass.async_add_executor_job(hub.close)
+        coordinator = hass.data[DOMAIN].pop(entry.entry_id)
+        await hass.async_add_executor_job(coordinator.hub.close)
 
     return unload_ok
 

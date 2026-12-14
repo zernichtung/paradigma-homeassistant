@@ -1,9 +1,8 @@
 """Sensors for Paradigma (V2.5.0 Mega Update)."""
 from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
 from homeassistant.const import UnitOfTemperature, UnitOfEnergy, UnitOfPower, UnitOfTime, UnitOfMass
-from homeassistant.helpers.update_coordinator import CoordinatorEntity, DataUpdateCoordinator, UpdateFailed
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.entity import DeviceInfo
-from datetime import timedelta
 import logging
 from .const import DOMAIN, CONF_SOLAR, CONF_HK2, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
 
@@ -120,10 +119,8 @@ SENSOR_DEFINITIONS = [
 ]
 
 async def async_setup_entry(hass, entry, async_add_entities):
-    hub = hass.data[DOMAIN][entry.entry_id]
-    coordinator = ParadigmaDataCoordinator(hass, hub, entry.data)
-    await coordinator.async_config_entry_first_refresh()
-    
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+
     entities = []
     for s in SENSOR_DEFINITIONS:
         req_conf = s[6]
@@ -131,48 +128,6 @@ async def async_setup_entry(hass, entry, async_add_entities):
             continue
         entities.append(ParadigmaSensor(coordinator, entry, s))
     async_add_entities(entities)
-
-class ParadigmaDataCoordinator(DataUpdateCoordinator):
-    def __init__(self, hass, hub, config):
-        super().__init__(hass, _LOGGER, name="ParadigmaSensors", update_interval=timedelta(seconds=config.get("scan_interval", 30)))
-        self.hub = hub
-        self.config = config
-
-    async def _async_update_data(self):
-        data = {}
-        successful_reads = 0
-        
-        try:
-            for s in SENSOR_DEFINITIONS:
-                key, _, _, _, reg_type, offset, req_conf, unit_id = s
-                if req_conf and not self.config.get(req_conf):
-                    continue
-                    
-                if "input" in reg_type:
-                    val = await self.hass.async_add_executor_job(self.hub.read_input_registers, offset, 1, unit_id)
-                    if val:
-                        data[f"{unit_id}_input_{offset}"] = val[0]
-                        successful_reads += 1
-                elif "holding_32" in reg_type:
-                    val_32 = await self.hass.async_add_executor_job(self.hub.read_holding_registers, offset, 2, unit_id)
-                    if val_32 and len(val_32) == 2:
-                        combined = (val_32[0] << 16) | val_32[1]
-                        data[f"{unit_id}_holding_32_{offset}"] = combined
-                        successful_reads += 1
-                else:
-                    val = await self.hass.async_add_executor_job(self.hub.read_holding_registers, offset, 1, unit_id)
-                    if val:
-                        data[f"{unit_id}_holding_{offset}"] = val[0]
-                        successful_reads += 1
-                        
-            if successful_reads == 0:
-                raise UpdateFailed("Keine gültigen Modbus-Antworten erhalten.")
-                
-            return data
-            
-        except Exception as e:
-            _LOGGER.error(f"Modbus Kommunikationsfehler: {e}")
-            raise UpdateFailed(f"Verbindung fehlgeschlagen: {e}")
 
 class ParadigmaSensor(CoordinatorEntity, SensorEntity):
     def __init__(self, coordinator, entry, definition):
@@ -205,13 +160,11 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
     @property
     def native_value(self):
         if "input" in self._type:
-            key = f"{self._unit_id}_input_{self._reg_idx}"
+            raw = self.coordinator.get_register(self._unit_id, "input", self._reg_idx)
         elif "holding_32" in self._type:
-            key = f"{self._unit_id}_holding_32_{self._reg_idx}"
+            raw = self.coordinator.get_u32(self._unit_id, "holding", self._reg_idx)
         else:
-            key = f"{self._unit_id}_holding_{self._reg_idx}"
-            
-        raw = self.coordinator.data.get(key)
+            raw = self.coordinator.get_register(self._unit_id, "holding", self._reg_idx)
         
         if raw is None or raw in [0x7FFF, 0x8000, 0xFFFF, 0xFFFFFFFF]: return None
 

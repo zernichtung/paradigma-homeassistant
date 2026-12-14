@@ -4,19 +4,29 @@ from homeassistant.components.water_heater import (
     WaterHeaterEntity,
     WaterHeaterEntityFeature,
 )
+from homeassistant.core import callback
 from homeassistant.const import UnitOfTemperature, ATTR_TEMPERATURE, PRECISION_TENTHS
 from homeassistant.helpers.entity import DeviceInfo
+from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .const import DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-async def async_setup_entry(hass, entry, async_add_entities):
-    hub = hass.data[DOMAIN][entry.entry_id]
-    async_add_entities([ParadigmaWaterHeater(hub, entry)])
+INVALID = (0x8000, 0xFFFF)
 
-class ParadigmaWaterHeater(WaterHeaterEntity):
-    def __init__(self, hub, entry):
-        self._hub = hub
+CURRENT_TEMP_REGISTER = 3   # input register
+TARGET_TEMP_REGISTER = 8    # holding register
+COIL_DHW_ON = 4
+COIL_DHW_OFF = 5
+
+async def async_setup_entry(hass, entry, async_add_entities):
+    coordinator = hass.data[DOMAIN][entry.entry_id]
+    async_add_entities([ParadigmaWaterHeater(coordinator, entry)])
+
+class ParadigmaWaterHeater(CoordinatorEntity, WaterHeaterEntity):
+    def __init__(self, coordinator, entry):
+        super().__init__(coordinator)
+        self._hub = coordinator.hub
         self._entry_id = entry.entry_id
         self._attr_has_entity_name = True
         self._attr_translation_key = "dhw"
@@ -28,55 +38,62 @@ class ParadigmaWaterHeater(WaterHeaterEntity):
         self._attr_max_temp = 70
         self._attr_operation_list = ["on", "off"]
         self._attr_current_operation = "on"
-        self._current_temp = None
-        self._target_temp = None
+        self._last_target = None
+        self._optimistic = None
 
     @property
     def device_info(self):
         return DeviceInfo(identifiers={(DOMAIN, self._entry_id)}, name="Paradigma Heizung", manufacturer="Paradigma", model="SystaSmartC II")
 
     @property
-    def current_temperature(self): return self._current_temp
+    def current_temperature(self):
+        raw = self.coordinator.get_register(1, "input", CURRENT_TEMP_REGISTER)
+        if raw is None or raw in INVALID:
+            return None
+        if raw > 32767:
+            raw -= 65536
+        return raw * 0.1
+
     @property
-    def target_temperature(self): return self._target_temp
+    def target_temperature(self):
+        if self._optimistic is not None:
+            return self._optimistic
 
-    def update(self):
-        try:
-            c_val = self._hub.read_input_registers(3, 1)
-            if c_val and c_val[0] not in [0x8000, 0xFFFF]:
-                val = c_val[0]
-                if val > 32767: val -= 65536
-                self._current_temp = val * 0.1
-        except Exception: pass
+        raw = self.coordinator.get_register(1, "holding", TARGET_TEMP_REGISTER)
+        if raw is not None and raw not in INVALID and raw != 0 and raw != 32768:
+            self._last_target = raw * 0.1
+            return self._last_target
 
-        try:
-            t_val = self._hub.read_holding_registers(8, 1)
-            if t_val:
-                raw = t_val[0]
-                # Wenn 0 oder ungültig -> simulierte 50°C, damit Regler nicht blockiert
-                if raw == 0 or raw == 0x8000 or raw == 32768:
-                    if self._target_temp is None: self._target_temp = 50.0
-                else:
-                    self._target_temp = raw * 0.1
-        except Exception: pass
+        # Controller reports no setpoint: keep the last known one, otherwise fall
+        # back to 50 degrees so the slider in the UI stays usable.
+        return self._last_target if self._last_target is not None else 50.0
 
-    def set_temperature(self, **kwargs):
+    @callback
+    def _handle_coordinator_update(self):
+        self._optimistic = None
+        super()._handle_coordinator_update()
+
+    async def async_set_temperature(self, **kwargs):
         temp = kwargs.get(ATTR_TEMPERATURE)
-        if temp:
-            try:
-                val_int = int(temp * 10)
-                if self._hub.write_register(8, val_int):
-                    self._target_temp = temp
-            except Exception: pass
+        if temp is None:
+            return
 
-    def turn_on(self, **kwargs):
-        try:
-            self._hub.write_coil(4, True)
+        success = await self.hass.async_add_executor_job(
+            self._hub.write_register, TARGET_TEMP_REGISTER, round(temp * 10), None
+        )
+        if success:
+            self._optimistic = temp
+            self.async_write_ha_state()
+            await self.coordinator.async_request_refresh()
+
+    async def async_turn_on(self, **kwargs):
+        if await self.hass.async_add_executor_job(self._hub.write_coil, COIL_DHW_ON, True, None):
             self._attr_current_operation = "on"
-        except Exception: pass
+            self.async_write_ha_state()
+            await self.coordinator.async_request_refresh()
 
-    def turn_off(self, **kwargs):
-        try:
-            self._hub.write_coil(5, True)
+    async def async_turn_off(self, **kwargs):
+        if await self.hass.async_add_executor_job(self._hub.write_coil, COIL_DHW_OFF, True, None):
             self._attr_current_operation = "off"
-        except Exception: pass
+            self.async_write_ha_state()
+            await self.coordinator.async_request_refresh()
