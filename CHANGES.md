@@ -6,6 +6,25 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-14 — water heater reports its real state
+
+Measured against the controller (192.168.178.155): while DHW is disabled, coil 4
+reads `False` and the setpoint in holding 8 reads `0`. Upstream showed neither —
+it assumed `current_operation = "on"` and substituted a fake 50 °C setpoint — so
+the entity claimed hot water was being prepared at 50 °C while it was switched off.
+
+- `current_operation` now comes from coil 4 (the DHW enable flag), which reads back
+  the actual state; `None` while the coil has not been read yet.
+- `target_temperature` returns the last setpoint the controller actually reported.
+  The 50 °C placeholder is gone: with DHW off there is no setpoint, and the entity
+  now says so instead of inventing one.
+- Switching off writes coil 4 = `False` instead of coil 5 = `True`. Coil 4 is the
+  flag that reads back and the one the `dhw_enable` switch has always used, while
+  coil 5 does not read back and its semantics are undocumented. If coil 4 turns out
+  not to switch the controller off, coil 5 is the thing to try — see the comment in
+  `water_heater.py`.
+- Failed writes now raise instead of being swallowed, as elsewhere in this copy.
+
 ## 2026-12-14 — block reads instead of one request per register
 
 Upstream polled the controller with one Modbus request per register: the sensor
