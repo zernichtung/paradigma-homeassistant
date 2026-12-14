@@ -1,6 +1,4 @@
 {
   "name": "Paradigma",
-  "render_readme": true,
-  "zip_release": true,
-  "filename": "paradigma.zip"
+  "render_readme": true
 }

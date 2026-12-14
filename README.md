@@ -1,16 +1,28 @@
 # Paradigma Heating Integration for Home Assistant
 
-[![hacs_badge](https://img.shields.io/badge/HACS-Default-orange.svg)](https://github.com/hacs/integration)
-[![version](https://img.shields.io/github/v/release/nussfuellung/paradigma-homeassistant?include_prereleases)](https://github.com/nussfuellung/paradigma-homeassistant/releases)
-[![Downloads](https://img.shields.io/github/downloads/nussfuellung/paradigma-homeassistant/total.svg?style=flat)](https://github.com/nussfuellung/paradigma-homeassistant/releases)
-[![Stars](https://img.shields.io/github/stars/nussfuellung/paradigma-homeassistant.svg?style=flat)](https://github.com/nussfuellung/paradigma-homeassistant/stargazers)
-[![Issues](https://img.shields.io/github/issues/nussfuellung/paradigma-homeassistant.svg?style=flat)](https://github.com/nussfuellung/paradigma-homeassistant/issues)
-[![Last Commit](https://img.shields.io/github/last-commit/nussfuellung/paradigma-homeassistant.svg?style=flat)](https://github.com/nussfuellung/paradigma-homeassistant/commits/main)
+[![Last Commit](https://img.shields.io/github/last-commit/zernichtung/paradigma-homeassistant.svg?style=flat)](https://github.com/zernichtung/paradigma-homeassistant/commits/main)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 
 ![Paradigma Integration Logo](logo.png)
 
+> [!NOTE]
+> ### Modified copy / Modifizierte Kopie
+>
+> This repository is a **modified copy** of
+> [nussfuellung/paradigma-homeassistant](https://github.com/nussfuellung/paradigma-homeassistant),
+> licensed under GPL-3.0 like the original. It is **not** the upstream project.
+> Please do **not** report issues from this copy upstream.
+> Changes made here are documented in [CHANGES.md](CHANGES.md).
+>
+> Dieses Repository ist eine **modifizierte Kopie** des oben genannten Projekts und steht
+> wie das Original unter der GPL-3.0. Es ist **nicht** das Original; Fehler dieser Kopie
+> bitte nicht im Original-Repo melden. Die Änderungen stehen in [CHANGES.md](CHANGES.md).
+
 > [!TIP]
-> **Now available in the Home Assistant Marketplace! Just search for "Paradigma" in the Marketplace. No need to add a custom repository anymore.**
+> **Installation:** add this repository as a *custom repository* in HACS / Marketplace
+> (category: Integration) — see below. Do not install the upstream `Paradigma`
+> integration at the same time: both use the domain `paradigma` and would overwrite
+> each other.
 
 This is a custom integration for **Paradigma** heating systems for Home Assistant. It communicates locally via **Modbus TCP**.
 
@@ -56,12 +68,19 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
 - **DHW Enable:** Enable/Disable hot water preparation globally.
 - **Circulation Enable:** Enable/Disable circulation pump globally.
 
-### Installation via Marketplace
+### Installation as a custom repository
 
-1.  Open **Marketplace** in Home Assistant (formerly known as HACS).
-2.  Search for **Paradigma**.
-3.  Click **Download** / **Install**.
-4.  Restart Home Assistant.
+> If the upstream **Paradigma** integration is installed, remove it in HACS **first** —
+> both use the folder `custom_components/paradigma`.
+
+1.  Open **Marketplace** / **HACS** in Home Assistant.
+2.  Three-dot menu (top right) > **Custom repositories**.
+3.  Repository: `https://github.com/zernichtung/paradigma-homeassistant`, Type/Category: **Integration**. Click **Add**.
+4.  Open the new **Paradigma** entry and click **Download**.
+5.  Restart Home Assistant.
+
+Since this repository publishes no GitHub releases, HACS installs the current state of the
+`main` branch. To pick up new commits: **Redownload** in HACS, then restart Home Assistant.
 
 ### Configuration
 
@@ -115,12 +134,20 @@ Die Integration verbindet sich mit dem Heizungsregler (Unit ID 1 & Unit ID 2) un
 - **Warmwasser Freigabe:** Ein-/Ausschalten der Warmwasserbereitung (DHW Enable).
 - **Zirkulation Freigabe:** Ein-/Ausschalten der Zirkulationspumpe (Circ Enable).
 
-### Installation über Marketplace
+### Installation als Custom Repository
 
-1.  Öffnen Sie **Marketplace** in Home Assistant (früher bekannt als HACS).
-2.  Suchen Sie nach **Paradigma**.
-3.  Klicken Sie auf **Herunterladen**.
-4.  Starten Sie Home Assistant neu.
+> Falls die Original-Integration **Paradigma** installiert ist: **zuerst** in HACS entfernen —
+> beide nutzen den Ordner `custom_components/paradigma`.
+
+1.  **Marketplace** / **HACS** in Home Assistant öffnen.
+2.  Drei-Punkte-Menü (oben rechts) > **Benutzerdefinierte Repositories**.
+3.  Repository: `https://github.com/zernichtung/paradigma-homeassistant`, Typ/Kategorie: **Integration**. Auf **Hinzufügen** klicken.
+4.  Den neuen Eintrag **Paradigma** öffnen und **Herunterladen** klicken.
+5.  Home Assistant neu starten.
+
+Da dieses Repository keine GitHub-Releases veröffentlicht, installiert HACS den aktuellen
+Stand des `main`-Branches. Für neue Commits: in HACS **erneut herunterladen**, danach
+Home Assistant neu starten.
 
 ### Konfiguration
 
