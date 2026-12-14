@@ -65,9 +65,9 @@ class RegisterBlock:
 #   coil    4, 6 ............ DHW enable, circulation enable
 #   unit 2, holding 0-7 ..... heat pump / EMS
 BLOCKS: tuple[RegisterBlock, ...] = (
-    RegisterBlock(1, "input", 0, 22, (*range(0, 17), 19, 20, 21)),
+    RegisterBlock(1, "input", 0, 22, tuple(range(0, 22))),
     RegisterBlock(1, "input", 36, 1, (36,), CONF_SOLAR),
-    RegisterBlock(1, "holding", 0, 19, (2, 3, 8, 9, 10, 12, 13, 14)),
+    RegisterBlock(1, "holding", 0, 19, (2, 3, 4, 8, 9, 10, 11, 12, 13, 14)),
     RegisterBlock(1, "holding", 19, 27, tuple(range(19, 46))),
     RegisterBlock(1, "coil", 0, 8, (4, 6)),
     RegisterBlock(2, "holding", 0, 8, tuple(range(0, 8)), CONF_EMS),

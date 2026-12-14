@@ -27,17 +27,18 @@
       "init": {
         "title": "Paradigma Options",
         "data": {
+          "boiler_installed": "Boiler (Gas/Oil) Installed",
+          "ems_installed": "Heat Pump (EMS) Installed",
+          "hk2_installed": "Heating Circuit 2 Installed",
+          "hk3_installed": "Heating Circuit 3 Installed",
           "host": "IP Address",
+          "pool_installed": "Pool System Installed",
           "port": "Port",
+          "room_sensor_installed": "Room Sensors Installed",
+          "scan_interval": "Update Interval (Seconds)",
           "slave_id": "Slave ID",
           "solar_installed": "Solar System Installed",
-          "hk2_installed": "Heating Circuit 2 Installed",
-          "pool_installed": "Pool System Installed",
-          "room_sensor_installed": "Room Sensors Installed",
-          "boiler_installed": "Boiler (Gas/Oil) Installed",
-          "wood_installed": "Wood/Pellet Boiler Installed",
-          "scan_interval": "Update Interval (Seconds)",
-          "ems_installed": "Heat Pump (EMS) Installed"
+          "wood_installed": "Wood/Pellet Boiler Installed"
         }
       }
     }
@@ -132,6 +133,9 @@
       "flow_hk2": {
         "name": "Flow HK2"
       },
+      "flow_hk3": {
+        "name": "Flow HK3"
+      },
       "heat_circ": {
         "name": "Circulation heat quantity"
       },
@@ -143,6 +147,9 @@
       },
       "limit_flow_hk2": {
         "name": "Max Flow HK2"
+      },
+      "limit_flow_hk3": {
+        "name": "Max Flow HK3"
       },
       "outdoor_temp": {
         "name": "Outdoor Temperature"
@@ -168,6 +175,9 @@
       "return_hk2": {
         "name": "Return HK2"
       },
+      "return_hk3": {
+        "name": "Return HK3"
+      },
       "room_temp_hk1": {
         "name": "Room Temp HK1"
       },
@@ -179,6 +189,9 @@
       },
       "setpoint_flow_hk2": {
         "name": "Setpoint Flow HK2"
+      },
+      "setpoint_flow_hk3": {
+        "name": "Setpoint Flow HK3"
       },
       "solar_day": {
         "name": "Solar Yield Day"
@@ -238,6 +251,25 @@
       },
       "status_hk2": {
         "name": "Status HK2",
+        "state": {
+          "off": "Off",
+          "outdoor_limit": "Outdoor temperature limit",
+          "room_limit": "Room temperature limit",
+          "buffer_block": "Buffer too cold",
+          "dhw_priority": "DHW priority",
+          "frost": "Frost Protection",
+          "solar_excess": "Solar excess",
+          "preheat": "Preheat",
+          "normal": "Normal",
+          "comfort": "Comfort",
+          "reduced": "Reduced",
+          "station_dhw": "Station DHW",
+          "screed": "Screed Drying",
+          "control_system": "Control System"
+        }
+      },
+      "status_hk3": {
+        "name": "Status HK3",
         "state": {
           "off": "Off",
           "outdoor_limit": "Outdoor temperature limit",

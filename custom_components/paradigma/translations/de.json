@@ -20,17 +20,18 @@
       "init": {
         "title": "Paradigma Optionen",
         "data": {
+          "boiler_installed": "Kessel (Gas/Öl) vorhanden",
+          "ems_installed": "Wärmepumpe (EMS) vorhanden",
+          "hk2_installed": "Heizkreis 2 vorhanden",
+          "hk3_installed": "Heizkreis 3 vorhanden",
           "host": "IP-Adresse",
+          "pool_installed": "Schwimmbad vorhanden",
           "port": "Port",
+          "room_sensor_installed": "Raumfühler vorhanden",
+          "scan_interval": "Abfrageintervall (Sekunden)",
           "slave_id": "Slave ID",
           "solar_installed": "Solaranlage vorhanden",
-          "hk2_installed": "Heizkreis 2 vorhanden",
-          "pool_installed": "Schwimmbad vorhanden",
-          "room_sensor_installed": "Raumfühler vorhanden",
-          "boiler_installed": "Kessel (Gas/Öl) vorhanden",
-          "wood_installed": "Holz/Pellet Kessel vorhanden",
-          "scan_interval": "Abfrageintervall (Sekunden)",
-          "ems_installed": "Wärmepumpe (EMS) vorhanden"
+          "wood_installed": "Holz/Pellet Kessel vorhanden"
         }
       }
     }
@@ -125,6 +126,9 @@
       "flow_hk2": {
         "name": "Vorlauf HK2"
       },
+      "flow_hk3": {
+        "name": "Vorlauf HK3"
+      },
       "heat_circ": {
         "name": "Wärmemenge Zirkulation"
       },
@@ -136,6 +140,9 @@
       },
       "limit_flow_hk2": {
         "name": "Max. Vorlauf HK2"
+      },
+      "limit_flow_hk3": {
+        "name": "Max. Vorlauf HK3"
       },
       "outdoor_temp": {
         "name": "Außentemperatur"
@@ -161,6 +168,9 @@
       "return_hk2": {
         "name": "Rücklauf HK2"
       },
+      "return_hk3": {
+        "name": "Rücklauf HK3"
+      },
       "room_temp_hk1": {
         "name": "Raumtemperatur HK1"
       },
@@ -172,6 +182,9 @@
       },
       "setpoint_flow_hk2": {
         "name": "Soll-Vorlauf HK2"
+      },
+      "setpoint_flow_hk3": {
+        "name": "Soll-Vorlauf HK3"
       },
       "solar_day": {
         "name": "Solar Tagesertrag"
@@ -231,6 +244,25 @@
       },
       "status_hk2": {
         "name": "Status Heizkreis 2",
+        "state": {
+          "off": "Aus",
+          "outdoor_limit": "Außentemperaturgrenze",
+          "room_limit": "Raumtemperaturgrenze",
+          "buffer_block": "Puffer zu kalt",
+          "dhw_priority": "Warmwasservorrang",
+          "frost": "Frostschutz",
+          "solar_excess": "Solarüberschuss",
+          "preheat": "Vorhaltezeit",
+          "normal": "Normal",
+          "comfort": "Komfort",
+          "reduced": "Absenken",
+          "station_dhw": "Wohnungsstation Warmwasser",
+          "screed": "Estrich",
+          "control_system": "Leitsystem"
+        }
+      },
+      "status_hk3": {
+        "name": "Status Heizkreis 3",
         "state": {
           "off": "Aus",
           "outdoor_limit": "Außentemperaturgrenze",

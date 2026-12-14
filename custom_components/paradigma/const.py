@@ -10,6 +10,7 @@ DEFAULT_SCAN_INTERVAL = 30
 
 CONF_SOLAR = "solar_installed"
 CONF_HK2 = "hk2_installed"
+CONF_HK3 = "hk3_installed"
 CONF_POOL = "pool_installed"
 CONF_ROOM = "room_sensor_installed"
 CONF_BOILER = "boiler_installed"

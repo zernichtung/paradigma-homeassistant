@@ -62,6 +62,7 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
 - **Optional Components (Selectable):**
     * **Solar:** Collector Temp, Outdoor Temp (Collector), Current Power, Daily Yield, Total Yield.
     * **Heating Circuit 2 (HK2):** Flow/Return, Room Temp, Status.
+    * **Heating Circuit 3 (HK3):** Flow/Return, Status (extension SystaComfort Heat; the register table defines no room sensor for HK3).
     * **Boiler (Gas/Oil):** Flow/Return, Operation Hours, Starts, Status.
     * **Wood/Pellet (e.g. PELEO):** Flow/Return, Buffer Top, Pellet Consumption, Operation Hours, Detailed Status messages (e.g., "Burnout", "Ignition").
     * **Heat Pump / EMS:** Current Heat Pump Power, Heater Rod Power, PV Surplus, Grid Limit, Tariff, Model ID, Software Version.
@@ -70,7 +71,7 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
     * **SystaExpresso (Fresh water):** Heat quantity for DHW and Circulation.
 
 #### 🎛️ Setpoints (Read-Only)
-- **Heating Circuits:** target flow temperature for HK1 and HK2, plus the upper limits configured in the controller.
+- **Heating Circuits:** target flow temperature for HK1, HK2 and HK3, plus the upper limits configured in the controller.
 - **Domestic Hot Water:** DHW setpoint, plus the read-only target values for buffer top and boiler.
 - **Heat Pump:** PV surplus, grid limit and the current tariff.
 
@@ -101,7 +102,7 @@ Since this repository publishes no GitHub releases, HACS installs the current st
     * **Unit ID:** Default is `1`.
 4.  **Select your installed components:**
     * The integration will try to auto-detect your setup (e.g., HK2, Boiler).
-    * Check or uncheck the boxes for **Solar**, **Heating Circuit 2**, **Pool**, **Room Sensors**, **Boiler**, **Wood/Pellet**, or **Heat Pump / EMS** to enable the respective sensors.
+    * Check or uncheck the boxes for **Solar**, **Heating Circuit 2**, **Heating Circuit 3**, **Pool**, **Room Sensors**, **Boiler**, **Wood/Pellet**, or **Heat Pump / EMS** to enable the respective sensors.
 
 > **Note:** You can change these settings at any time by clicking **"Configure"** on the integration entry.
 
@@ -127,6 +128,7 @@ Die Integration verbindet sich mit dem Heizungsregler (Unit ID 1 & Unit ID 2) un
 - **Optionale Komponenten (Wählbar):**
     * **Solar:** Kollektor-Temp, Außentemp (Kollektor), Leistung, Tagesertrag, Gesamtertrag.
     * **Heizkreis 2 (HK2):** Vorlauf/Rücklauf, Raumtemperatur, Status.
+    * **Heizkreis 3 (HK3):** Vorlauf/Rücklauf, Status (Erweiterung SystaComfort Heat; für HK3 kennt die Registertabelle keinen Raumfühler).
     * **Kessel (Gas/Öl):** Vorlauf/Rücklauf, Betriebsstunden, Starts, Status.
     * **Holz/Pellets (z.B. PELEO):** Vorlauf/Rücklauf, Puffer Oben, Pelletverbrauch (kg), Betriebsstunden, Detaillierter Status (z.B. "Ausbrand", "Anheizen").
     * **Wärmepumpe / EMS:** Aktuelle Wärmepumpen-Leistung, Heizstab-Leistung, PV-Überschuss, Netzlimit, Tarif, Model-ID, Software-Version.
@@ -135,7 +137,7 @@ Die Integration verbindet sich mit dem Heizungsregler (Unit ID 1 & Unit ID 2) un
     * **SystaExpresso (Frischwasser):** Wärmemengen-Zähler für Trinkwasser und Zirkulation.
 
 #### 🎛️ Sollwerte (nur Lesen)
-- **Heizkreise:** Soll-Vorlauftemperatur für HK1 und HK2 sowie die im Regler hinterlegten Maximalwerte.
+- **Heizkreise:** Soll-Vorlauftemperatur für HK1, HK2 und HK3 sowie die im Regler hinterlegten Maximalwerte.
 - **Warmwasser:** Warmwasser-Sollwert sowie die Zielwerte für Puffer Oben und Kessel.
 - **Wärmepumpe:** PV-Überschuss, Netzlimit und aktueller Tarif.
 
@@ -167,7 +169,7 @@ Home Assistant neu starten.
     * **Unit ID:** Standard ist `1`.
 4.  **Wählen Sie Ihre installierten Komponenten:**
     * Die Integration versucht, Ihre Hardware (z.B. HK2, Kessel) automatisch zu erkennen.
-    * Setzen oder entfernen Sie Haken bei **Solar**, **Heizkreis 2**, **Pool**, **Raumfühler**, **Kessel**, **Holz/Pellet** oder **Wärmepumpe / EMS**, um die entsprechenden Sensoren zu steuern.
+    * Setzen oder entfernen Sie Haken bei **Solar**, **Heizkreis 2**, **Heizkreis 3**, **Pool**, **Raumfühler**, **Kessel**, **Holz/Pellet** oder **Wärmepumpe / EMS**, um die entsprechenden Sensoren zu steuern.
 
 > **Hinweis:** Sie können diese Einstellungen jederzeit nachträglich ändern, indem Sie bei der Integration auf **"Konfigurieren"** klicken.
 

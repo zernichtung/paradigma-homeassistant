@@ -6,6 +6,36 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-15 - support for a third heating circuit
+
+Upstream knows HK1 and HK2 only. The installation this copy is maintained for has a
+third heating circuit retrofitted, which the vendor documentation covers as the
+extension "SystaComfort Heat". All of its registers were already being fetched by the
+existing blocks and simply went unused, so the request count per cycle is unchanged.
+
+New config option `hk3_installed`, and five sensors gated on it:
+
+| sensor | register |
+| --- | --- |
+| `flow_hk3` | input 17 |
+| `return_hk3` | input 18 |
+| `setpoint_flow_hk3` | holding 4 |
+| `limit_flow_hk3` | holding 11 |
+| `status_hk3` | holding 38 |
+
+There is no room temperature sensor for HK3: the input register table defines room
+temperature for HK1 (9) and HK2 (10) only.
+
+Also fixed in `config_flow.py`: the hardware detection read the coils starting at
+address 1 and then evaluated `coils[2]`, which is coil 3. Coil 3 is "Heizkreis 3
+vorhanden"; coil 2 is "Heizkreis 2 vorhanden". HK2 was therefore detected from the
+HK3 bit - a house with HK2 but no HK3 ended up without its second heating circuit,
+and one with HK3 but no HK2 got a second circuit it does not have. HK2 now reads
+`coils[1]` and HK3 `coils[2]`.
+
+The detection only runs when the integration is first set up, so an existing entry
+does not learn about HK3 on its own: tick "Heizkreis 3 vorhanden" in the options.
+
 ## 2026-12-14 - corrected the registers of the flow temperature limits
 
 `limit_flow_hk1` read holding 10 and `limit_flow_hk2` read holding 11, which is one

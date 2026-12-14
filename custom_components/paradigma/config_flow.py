@@ -6,7 +6,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST, CONF_PORT, CONF_NAME
 from homeassistant.components import dhcp
 from .const import DOMAIN, DEFAULT_NAME, DEFAULT_PORT, DEFAULT_SLAVE_ID, CONF_SLAVE_ID
-from .const import CONF_SOLAR, CONF_HK2, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
+from .const import CONF_SOLAR, CONF_HK2, CONF_HK3, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
 from .hub import ParadigmaHub
 
 _LOGGER = logging.getLogger(__name__)
@@ -48,6 +48,7 @@ class ParadigmaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 _LOGGER.info("Starte automatische Hardware-Erkennung (Paradigma Autodiscovery)...")
                 # Default Werte
                 user_input[CONF_HK2] = False
+                user_input[CONF_HK3] = False
                 user_input[CONF_BOILER] = True # Kessel ist meistens Standard
                 user_input[CONF_SOLAR] = False
                 user_input[CONF_POOL] = False
@@ -56,10 +57,14 @@ class ParadigmaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 user_input[CONF_EMS] = False
 
                 try:
-                    # 1. Coils für Basis-Präsenz (Heizkreis 2)
+                    # 1. Coils für Basis-Präsenz der Heizkreise.
+                    # Gelesen wird ab Adresse 1, also ist coils[0] = Coil 1.
+                    # Laut Herstellerdoku: Coil 2 = Heizkreis 2 vorhanden,
+                    # Coil 3 = Heizkreis 3 vorhanden.
                     coils = await self.hass.async_add_executor_job(hub.read_coils, 1, 8)
                     if coils and len(coils) >= 8:
-                        user_input[CONF_HK2] = bool(coils[2]) # Coil 3 = HK2
+                        user_input[CONF_HK2] = bool(coils[1]) # Coil 2 = HK2
+                        user_input[CONF_HK3] = bool(coils[2]) # Coil 3 = HK3
 
                     # 2. Probe Solar (Kollektortemperatur Input 11)
                     solar_probe = await self.hass.async_add_executor_job(hub.read_input_registers, 11, 1)
@@ -87,7 +92,7 @@ class ParadigmaConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                     if room_probe and room_probe[0] not in [0x7FFF, 0x8000, 0xFFFF]:
                         user_input[CONF_ROOM] = True
 
-                    _LOGGER.info(f"Autodiscovery abgeschlossen: HK2={user_input[CONF_HK2]}, Solar={user_input[CONF_SOLAR]}, Wood={user_input[CONF_WOOD]}, Pool={user_input[CONF_POOL]}, EMS={user_input[CONF_EMS]}, Room={user_input[CONF_ROOM]}")
+                    _LOGGER.info(f"Autodiscovery abgeschlossen: HK2={user_input[CONF_HK2]}, HK3={user_input[CONF_HK3]}, Solar={user_input[CONF_SOLAR]}, Wood={user_input[CONF_WOOD]}, Pool={user_input[CONF_POOL]}, EMS={user_input[CONF_EMS]}, Room={user_input[CONF_ROOM]}")
                 
                 except Exception as e:
                     _LOGGER.warning(f"Fehler bei der automatischen Hardware-Erkennung: {e}")
@@ -138,6 +143,7 @@ class ParadigmaOptionsFlowHandler(config_entries.OptionsFlow):
             data_schema=vol.Schema({
                 vol.Optional(CONF_SOLAR, default=data.get(CONF_SOLAR, False)): bool,
                 vol.Optional(CONF_HK2, default=data.get(CONF_HK2, False)): bool,
+                vol.Optional(CONF_HK3, default=data.get(CONF_HK3, False)): bool,
                 vol.Optional(CONF_POOL, default=data.get(CONF_POOL, False)): bool,
                 vol.Optional(CONF_ROOM, default=data.get(CONF_ROOM, False)): bool,
                 vol.Optional(CONF_BOILER, default=data.get(CONF_BOILER, True)): bool,

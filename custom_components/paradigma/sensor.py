@@ -4,7 +4,7 @@ from homeassistant.const import UnitOfTemperature, UnitOfEnergy, UnitOfPower, Un
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.entity import DeviceInfo
 import logging
-from .const import DOMAIN, CONF_SOLAR, CONF_HK2, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
+from .const import DOMAIN, CONF_SOLAR, CONF_HK2, CONF_HK3, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -85,6 +85,12 @@ SENSOR_DEFINITIONS = [
     ("flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 7, CONF_HK2, 1),
     ("return_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 8, CONF_HK2, 1),
 
+    # HK3 (Erweiterung SystaComfort Heat)
+    ("flow_hk3", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 17, CONF_HK3, 1),
+    ("return_hk3", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 18, CONF_HK3, 1),
+    ("setpoint_flow_hk3", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 4, CONF_HK3, 1),
+    ("limit_flow_hk3", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 11, CONF_HK3, 1),
+
     # Boiler
     ("boiler_flow", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 12, CONF_BOILER, 1),
     ("boiler_return", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 13, CONF_BOILER, 1),
@@ -127,6 +133,7 @@ SENSOR_DEFINITIONS = [
     ("status_circ", None, None, 1, "holding_status_circ", 35, None, 1),
     ("status_hk1", None, None, 1, "holding_status_hk", 36, None, 1),
     ("status_hk2", None, None, 1, "holding_status_hk", 37, CONF_HK2, 1),
+    ("status_hk3", None, None, 1, "holding_status_hk", 38, CONF_HK3, 1),
     ("status_solar", None, None, 1, "holding_status_solar", 39, CONF_SOLAR, 1),
     ("status_pool", None, None, 1, "holding_status_pool", 40, CONF_POOL, 1),
     ("status_boiler", None, None, 1, "holding_status_boiler", 41, CONF_BOILER, 1),
