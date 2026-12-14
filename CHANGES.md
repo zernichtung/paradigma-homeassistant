@@ -6,6 +6,36 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-14 - fault codes of the heat generator and the solar controller
+
+The only fault sensor upstream provides is `error_code`, which reads holding 12.
+According to the vendor documentation (Paradigma TH-2833 V1.0 for SystaSmartC and
+TH-3000 V1.1 for SystaComfort II / Compact C) that register carries the fault code
+of the *controller* only. A fault of the boiler is reported in holding 14 to 18,
+which this integration never read: its blocks covered holding 0-12 and 19-45.
+
+On the installation this copy is maintained for, an active boiler fault therefore
+never showed up anywhere in Home Assistant.
+
+- `coordinator.py`: the first holding block grew from `0-12` to `0-18`, so 13 to 18
+  come along. The cycle still needs the same number of requests.
+- `sensor.py`: two sensors added.
+  - `error_code_boiler` reads holding 14 (fault code of heat generator 1, the boiler
+    on terminal OT / OT1 / LAN id 0). TH-3000 notes that this value is repeated in
+    registers 14 to 18 for compatibility, so 14 is enough.
+  - `error_code_solar` reads holding 13 (fault code of the solar controller), shown
+    only when solar is configured.
+- `sensor.py`: `0xFFFF` is a "value not available" marker for every other register,
+  but for holding 14 the documentation defines it as *no fault*. The new register
+  type `holding_error_ffff` is therefore evaluated before that filter runs, otherwise
+  the sensor would read "unknown" whenever everything is in order. A raw `0` is
+  treated as "no fault" there as well: a boiler that reports nothing over OT/LAN
+  leaves the register at 0, and "fault code 0" would be misleading.
+
+Registers 15 to 18 are fetched but deliberately not exposed: on SystaComfort II they
+repeat holding 14, and on SystaSmartC they belong to boiler types (PMI, Pelletti)
+that this installation does not have.
+
 ## 2026-12-14 — read-only: the integration can no longer write
 
 Requested by the owner of the installation: the controller regulates itself, this

@@ -107,6 +107,18 @@
           "no_error": "Keine Störung"
         }
       },
+      "error_code_boiler": {
+        "name": "Störcode Wärmeerzeuger",
+        "state": {
+          "no_error": "Keine Störung"
+        }
+      },
+      "error_code_solar": {
+        "name": "Störcode Solarregler",
+        "state": {
+          "no_error": "Keine Störung"
+        }
+      },
       "flow_hk1": {
         "name": "Vorlauf HK1"
       },

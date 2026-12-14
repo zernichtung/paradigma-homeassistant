@@ -121,6 +121,8 @@ SENSOR_DEFINITIONS = [
 
     # Status / Errors
     ("error_code", None, None, 1, "holding", 12, None, 1),
+    ("error_code_solar", None, None, 1, "holding_error_zero", 13, CONF_SOLAR, 1),
+    ("error_code_boiler", None, None, 1, "holding_error_ffff", 14, CONF_BOILER, 1),
     ("status_ww", None, None, 1, "holding_status_ww", 34, None, 1),
     ("status_circ", None, None, 1, "holding_status_circ", 35, None, 1),
     ("status_hk1", None, None, 1, "holding_status_hk", 36, None, 1),
@@ -180,9 +182,20 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         else:
             raw = self.coordinator.get_register(self._unit_id, "holding", self._reg_idx)
         
-        if raw is None or raw in [0x7FFF, 0x8000, 0xFFFF, 0xFFFFFFFF]: return None
+        if raw is None: return None
 
-        if self._key == "error_code":
+        # Stoercode Waermeerzeuger (holding 14): hier ist 0xFFFF laut
+        # Herstellerdokumentation die Meldung "keine Stoerung" und darf
+        # deshalb nicht als Ungueltig-Marker herausgefiltert werden.
+        if "error_ffff" in self._type:
+            # 0 wird hier mit abgefangen: meldet der Kessel nichts ueber OT/LAN,
+            # liefert das Register 0 statt 0xFFFF, und "Stoercode 0" waere falsch.
+            return "no_error" if raw in (0, 0xFFFF) else str(raw)
+
+        if raw in [0x7FFF, 0x8000, 0xFFFF, 0xFFFFFFFF]: return None
+
+        # Stoercode Heizungsregler (12) und Solarregler (13): 0 = keine Stoerung
+        if self._key == "error_code" or "error_zero" in self._type:
             return "no_error" if raw == 0 else str(raw)
 
         if "status_hk" in self._type: return STATUS_HK.get(raw, str(raw))
@@ -211,6 +224,7 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         if self._dev_class:
             return self._dev_class
 
-        if self._unit is None and ("status" in self._type or self._key == "error_code"):
+        if self._unit is None and ("status" in self._type or "error" in self._type
+                                   or self._key == "error_code"):
             return SensorDeviceClass.ENUM
         return None

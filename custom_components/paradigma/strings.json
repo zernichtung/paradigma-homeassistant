@@ -113,6 +113,18 @@
           "no_error": "No Error"
         }
       },
+      "error_code_boiler": {
+        "name": "Error Code Heat Generator",
+        "state": {
+          "no_error": "No Error"
+        }
+      },
+      "error_code_solar": {
+        "name": "Error Code Solar Controller",
+        "state": {
+          "no_error": "No Error"
+        }
+      },
       "flow_hk1": {
         "name": "Flow HK1"
       },
