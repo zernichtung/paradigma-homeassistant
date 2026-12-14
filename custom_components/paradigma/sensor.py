@@ -74,8 +74,8 @@ SENSOR_DEFINITIONS = [
     ("setpoint_flow_hk1", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 2, None, 1),
     ("setpoint_flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 3, CONF_HK2, 1),
     ("dhw_setpoint", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 8, None, 1),
-    ("limit_flow_hk1", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 10, None, 1),
-    ("limit_flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 11, CONF_HK2, 1),
+    ("limit_flow_hk1", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 9, None, 1),
+    ("limit_flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "holding", 10, CONF_HK2, 1),
 
     # Heat Quantities (SystaExpresso)
     ("heat_dhw", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY, 1.0, "holding_32", 23, None, 1),

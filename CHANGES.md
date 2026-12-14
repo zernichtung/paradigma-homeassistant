@@ -6,6 +6,24 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-14 - corrected the registers of the flow temperature limits
+
+`limit_flow_hk1` read holding 10 and `limit_flow_hk2` read holding 11, which is one
+register too high. Both vendor documents (TH-2833 for SystaSmartC, TH-3000 for
+SystaComfort II) put the maximum flow temperature of heating circuit 1 at holding 9,
+of circuit 2 at holding 10 and of circuit 3 at holding 11. Upstream therefore showed
+the limit of HK2 as HK1, and the limit of a third heating circuit as HK2.
+
+- `sensor.py`: `limit_flow_hk1` now reads holding 9, `limit_flow_hk2` holding 10.
+- `coordinator.py`: the `needs` of the first holding block follow along (9 added, 11
+  no longer required). The block still spans 0 to 18, so the request count is unchanged
+  and holding 11 keeps being fetched.
+
+Not changed, on the owner's instruction: the factor of the two heat quantities in
+holding 23/24 and 25/26. The documentation gives 0,1 kWh, but the values the
+integration reports with factor 1,0 match what the controller shows on its own
+display, so the documentation does not describe this installation correctly here.
+
 ## 2026-12-14 - the two enable coils became binary sensors
 
 The `switch` platform is gone; `binary_sensor.py` takes its place and `PLATFORMS` is
