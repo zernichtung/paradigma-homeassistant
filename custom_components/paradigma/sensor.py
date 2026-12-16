@@ -34,10 +34,25 @@ STATUS_CIRC = {
     4: "blocked_sensor", 5: "on", 6: "frost", 7: "blocked_smarthome" 
 }
 
-# FIX: Boiler status mapping corrected to spec (states 2-7)
-STATUS_BOILER = { 
-    0: "off", 1: "on", 2: "on_heating", 3: "loading_buffer", 
-    4: "blocked", 5: "cooling_hp", 6: "combi_dhw", 7: "ww_prep" 
+# Status Kessel, holding 41. Values taken from the table "Status Kessel" in the
+# vendor documentation (Paradigma TH-3000 V1.1). Upstream had 2 and 3 swapped with
+# unrelated meanings and stopped at 7; 3 is the heating case, verified on a real
+# installation against the controller display.
+STATUS_BOILER = {
+    0: "off",
+    1: "on_manual",
+    2: "dhw",
+    3: "heating",
+    4: "blocked_wood",
+    5: "blocked_stove",
+    6: "blocked_outdoor",
+    7: "hp_cooling",
+    8: "combi_dhw",
+    9: "slave_dhw",
+    10: "slave_hp_cooling",
+    11: "slave_heating",
+    12: "min_runtime",
+    13: "cascade_delay",
 }
 
 STATUS_SOLAR = { 

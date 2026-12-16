@@ -208,12 +208,19 @@
         "name": "Status Boiler",
         "state": {
           "off": "Off",
-          "on": "On",
-          "on_heating": "On for Heating Circuit",
-          "loading_buffer": "Loading Buffer",
-          "blocked": "Blocked",
-          "cooling_hp": "Cooling Heat Pump",
-          "ww_prep": "DHW Preparation"
+          "on_manual": "On (manual, chimney sweep)",
+          "dhw": "Heating domestic hot water",
+          "heating": "On for heating circuit",
+          "blocked_wood": "Blocked by wood boiler",
+          "blocked_stove": "Blocked by pellet stove",
+          "blocked_outdoor": "Blocked (outdoor temperature above heating limit)",
+          "hp_cooling": "Heat pump cooling",
+          "combi_dhw": "Combi boiler heating domestic hot water",
+          "slave_dhw": "Domestic hot water for slave",
+          "slave_hp_cooling": "Heat pump cooling for slave",
+          "slave_heating": "Heating for slave",
+          "min_runtime": "Minimum runtime only",
+          "cascade_delay": "Cascade start delay"
         }
       },
       "status_circ": {

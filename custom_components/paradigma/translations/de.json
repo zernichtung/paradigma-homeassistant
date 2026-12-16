@@ -202,12 +202,19 @@
         "name": "Status Kessel",
         "state": {
           "off": "Aus",
-          "on": "An",
-          "on_heating": "An für Heizkreis",
-          "loading_buffer": "Lädt Puffer",
-          "blocked": "Gesperrt",
-          "cooling_hp": "Kühlung WP",
-          "ww_prep": "WW Bereitung"
+          "on_manual": "An (Handbetrieb, Kaminfeger)",
+          "dhw": "Bereitet Warmwasser",
+          "heating": "An für Heizkreis",
+          "blocked_wood": "Gesperrt durch Holzkessel",
+          "blocked_stove": "Gesperrt durch Pelletsofen",
+          "blocked_outdoor": "Gesperrt (Außentemperatur über Heizgrenze)",
+          "hp_cooling": "Wärmepumpe kühlt",
+          "combi_dhw": "Kombikessel bereitet Warmwasser",
+          "slave_dhw": "Warmwasser für Slave",
+          "slave_hp_cooling": "Wärmepumpe kühlt für Slave",
+          "slave_heating": "Heizbetrieb für Slave",
+          "min_runtime": "Nur wegen Mindestlaufzeit aktiv",
+          "cascade_delay": "Startverzögerung der Kaskade"
         }
       },
       "status_circ": {

@@ -6,6 +6,34 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-16 - corrected the boiler status mapping
+
+`STATUS_BOILER` (holding 41) did not match the table "Status Kessel" in the vendor
+documentation (TH-3000 V1.1) from value 2 onward, and stopped at 7. The controller
+reported 3 while it was heating, which the integration displayed as "Lädt Puffer".
+
+| value | upstream | per documentation |
+| --- | --- | --- |
+| 2 | `on_heating` | the boiler is heating domestic hot water |
+| 3 | `loading_buffer` | the boiler is on for the heating circuit |
+| 4 | `blocked` | blocked by the wood boiler |
+| 5 | `cooling_hp` | blocked by the Wodtke pellet stove |
+| 6 | `combi_dhw` | blocked, outdoor temperature above the heating limit |
+| 7 | `ww_prep` | heat pump is cooling |
+| 8-13 | missing | combi boiler DHW, the three slave states, minimum runtime, cascade start delay |
+
+The mapping now covers 0 to 13 with keys named after the documented meanings, and the
+state translations follow. Verified on a real installation: value 3 appears while the
+boiler heats, matching the documentation.
+
+The other status tables were checked against the same document at the same time.
+Heating circuit (36-38), domestic hot water (34), circulation (35), solar (39) and
+the Wodtke pellet stove (42) are correct. Still wrong, but inert on this
+installation and therefore left alone for now: `STATUS_POOL` (holding 40 defines only
+0, 3, 4, 7 and 12 to 15, which the current mapping does not reflect) and value 6 of
+`STATUS_WOOD` (holding 43 ends at 6, "pump PKH switched on briefly", while the
+mapping calls 6 `shutdown` and invents a 7).
+
 ## 2026-12-15 - support for a third heating circuit
 
 Upstream knows HK1 and HK2 only. The installation this copy is maintained for has a
