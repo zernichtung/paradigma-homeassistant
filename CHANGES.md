@@ -6,6 +6,32 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-16 - read the fresh water station (SystaExpresso II)
+
+The SystaExpresso II heats the domestic water as it flows through a plate heat
+exchanger; there is no hot water store. Its own measurements sit on input registers
+40 to 44 (TH-3000 V1.1) and were not read at all, even though the integration already
+reported the station's heat meters from holding 23-26.
+
+| sensor | register | unit |
+| --- | --- | --- |
+| Fresh water station DHW outlet (TWW) | input 41 | 0,1 °C |
+| Fresh water station cold water inlet (TKW) | input 42 | 0,1 °C |
+| Fresh water station buffer inlet (TSP) | input 40 | 0,1 °C |
+| Fresh water station flow rate DHW (VKW) | input 43 | 0,1 l/min |
+| Fresh water station flow rate buffer (VSPm) | input 44 | 0,1 l/min |
+
+The five sensors are gated by a new option `expresso_installed`, detected during
+setup by probing input 41. They need one additional Modbus request per cycle, since
+they lie outside every existing block; a fully equipped installation now reads seven
+blocks instead of six.
+
+The two's complement conversion, which so far only ran for temperatures, now also
+covers the two flow rates: the documentation types them as int16 as well.
+
+Note that `dhw_temp` (input 3) is the temperature at the top of the buffer, not the
+temperature at the tap. With a fresh water station the tap temperature is input 41.
+
 ## 2026-12-16 - corrected the boiler status mapping
 
 `STATUS_BOILER` (holding 41) did not match the table "Status Kessel" in the vendor

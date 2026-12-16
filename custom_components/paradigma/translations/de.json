@@ -31,7 +31,8 @@
           "scan_interval": "Abfrageintervall (Sekunden)",
           "slave_id": "Slave ID",
           "solar_installed": "Solaranlage vorhanden",
-          "wood_installed": "Holz/Pellet Kessel vorhanden"
+          "wood_installed": "Holz/Pellet Kessel vorhanden",
+          "expresso_installed": "Frischwasserstation (SystaExpresso II) vorhanden"
         }
       }
     }
@@ -377,6 +378,21 @@
       },
       "wood_return": {
         "name": "Holz Rücklauf"
+      },
+      "fws_dhw_temp": {
+        "name": "Frischwasserstation Austritt Warmwasser"
+      },
+      "fws_cold_temp": {
+        "name": "Frischwasserstation Eintritt Kaltwasser"
+      },
+      "fws_buffer_temp": {
+        "name": "Frischwasserstation Eintritt Speicher"
+      },
+      "fws_flow_water": {
+        "name": "Frischwasserstation Volumenstrom Trinkwasser"
+      },
+      "fws_flow_buffer": {
+        "name": "Frischwasserstation Volumenstrom Speicher"
       }
     }
   }

@@ -16,7 +16,7 @@ from datetime import timedelta
 
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
-from .const import CONF_EMS, CONF_SOLAR, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .const import CONF_EMS, CONF_EXPRESSO, CONF_SOLAR, DEFAULT_SCAN_INTERVAL, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -55,6 +55,7 @@ class RegisterBlock:
 # Covered addresses, as used by the platforms of this integration:
 #   input   0-16, 19-21 .... temperatures (HK1/HK2, DHW, buffer, boiler, wood, pool)
 #   input   36 .............. solar outdoor temperature
+#   input   40-44 ........... fresh water station (SystaExpresso II)
 #   holding 2, 3 ............ flow setpoints HK1/HK2        (number)
 #   holding 8 ............... DHW setpoint                  (water_heater)
 #   holding 10, 11 .......... flow setpoint upper limits    (number)
@@ -67,6 +68,7 @@ class RegisterBlock:
 BLOCKS: tuple[RegisterBlock, ...] = (
     RegisterBlock(1, "input", 0, 22, tuple(range(0, 22))),
     RegisterBlock(1, "input", 36, 1, (36,), CONF_SOLAR),
+    RegisterBlock(1, "input", 40, 5, tuple(range(40, 45)), CONF_EXPRESSO),
     RegisterBlock(1, "holding", 0, 19, (2, 3, 4, 8, 9, 10, 11, 12, 13, 14)),
     RegisterBlock(1, "holding", 19, 27, tuple(range(19, 46))),
     RegisterBlock(1, "coil", 0, 8, (4, 6)),

@@ -1,10 +1,12 @@
 """Sensors for Paradigma (V2.5.0 Mega Update)."""
 from homeassistant.components.sensor import SensorEntity, SensorDeviceClass, SensorStateClass
-from homeassistant.const import UnitOfTemperature, UnitOfEnergy, UnitOfPower, UnitOfTime, UnitOfMass
+from homeassistant.const import (UnitOfTemperature, UnitOfEnergy, UnitOfPower,
+                                 UnitOfTime, UnitOfMass, UnitOfVolumeFlowRate)
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.helpers.entity import DeviceInfo
 import logging
-from .const import DOMAIN, CONF_SOLAR, CONF_HK2, CONF_HK3, CONF_POOL, CONF_ROOM, CONF_BOILER, CONF_WOOD, CONF_EMS
+from .const import (DOMAIN, CONF_SOLAR, CONF_HK2, CONF_HK3, CONF_POOL, CONF_ROOM,
+                    CONF_BOILER, CONF_WOOD, CONF_EMS, CONF_EXPRESSO)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -96,6 +98,17 @@ SENSOR_DEFINITIONS = [
     ("heat_dhw", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY, 1.0, "holding_32", 23, None, 1),
     ("heat_circ", UnitOfEnergy.KILO_WATT_HOUR, SensorDeviceClass.ENERGY, 1.0, "holding_32", 25, None, 1),
 
+    # Frischwasserstation SystaExpresso II. Das Trinkwasser wird im Durchfluss
+    # ueber einen Plattenwaermetauscher erwaermt, Puffer- und Trinkwasser sind
+    # hydraulisch getrennt. Register laut TH-3000: 40 TSP (Eintritt Speicher),
+    # 41 TWW (Austritt Warmwasser), 42 TKW (Eintritt Kaltwasser),
+    # 43 VKW (Volumenstrom Trinkwasser), 44 VSPm (Volumenstrom Speicherseite).
+    ("fws_dhw_temp", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 41, CONF_EXPRESSO, 1),
+    ("fws_cold_temp", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 42, CONF_EXPRESSO, 1),
+    ("fws_buffer_temp", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 40, CONF_EXPRESSO, 1),
+    ("fws_flow_water", UnitOfVolumeFlowRate.LITERS_PER_MINUTE, SensorDeviceClass.VOLUME_FLOW_RATE, 0.1, "input", 43, CONF_EXPRESSO, 1),
+    ("fws_flow_buffer", UnitOfVolumeFlowRate.LITERS_PER_MINUTE, SensorDeviceClass.VOLUME_FLOW_RATE, 0.1, "input", 44, CONF_EXPRESSO, 1),
+
     # HK2
     ("flow_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 7, CONF_HK2, 1),
     ("return_hk2", UnitOfTemperature.CELSIUS, SensorDeviceClass.TEMPERATURE, 0.1, "input", 8, CONF_HK2, 1),
@@ -186,7 +199,8 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         
         if self._dev_class == SensorDeviceClass.ENERGY:
             self._attr_state_class = SensorStateClass.TOTAL_INCREASING
-        elif self._dev_class in [SensorDeviceClass.TEMPERATURE, SensorDeviceClass.POWER]:
+        elif self._dev_class in [SensorDeviceClass.TEMPERATURE, SensorDeviceClass.POWER,
+                                 SensorDeviceClass.VOLUME_FLOW_RATE]:
             self._attr_state_class = SensorStateClass.MEASUREMENT
         else:
             self._attr_state_class = None
@@ -230,8 +244,12 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         if "status_pool" in self._type: return STATUS_POOL.get(raw, str(raw))
         if "status_tariff" in self._type: return STATUS_TARIFF.get(raw, str(raw))
 
-        if self._unit == UnitOfTemperature.CELSIUS:
-             if raw > 32767: raw -= 65536
+        # int16 im Zweierkomplement. Betrifft die Temperaturen und die beiden
+        # Volumenstroeme der Frischwasserstation, die laut Doku ebenfalls
+        # vorzeichenbehaftet gemeldet werden.
+        if self._unit in (UnitOfTemperature.CELSIUS,
+                          UnitOfVolumeFlowRate.LITERS_PER_MINUTE):
+            if raw > 32767: raw -= 65536
         
         return raw * self._factor
 

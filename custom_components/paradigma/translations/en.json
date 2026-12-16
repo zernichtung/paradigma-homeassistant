@@ -38,7 +38,8 @@
           "scan_interval": "Update Interval (Seconds)",
           "slave_id": "Slave ID",
           "solar_installed": "Solar System Installed",
-          "wood_installed": "Wood/Pellet Boiler Installed"
+          "wood_installed": "Wood/Pellet Boiler Installed",
+          "expresso_installed": "Fresh Water Station (SystaExpresso II) Installed"
         }
       }
     }
@@ -384,6 +385,21 @@
       },
       "wood_return": {
         "name": "Wood Return"
+      },
+      "fws_dhw_temp": {
+        "name": "Fresh water station DHW outlet"
+      },
+      "fws_cold_temp": {
+        "name": "Fresh water station cold water inlet"
+      },
+      "fws_buffer_temp": {
+        "name": "Fresh water station buffer inlet"
+      },
+      "fws_flow_water": {
+        "name": "Fresh water station flow rate DHW"
+      },
+      "fws_flow_buffer": {
+        "name": "Fresh water station flow rate buffer"
       }
     }
   }

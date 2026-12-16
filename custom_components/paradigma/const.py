@@ -16,6 +16,9 @@ CONF_ROOM = "room_sensor_installed"
 CONF_BOILER = "boiler_installed"
 CONF_WOOD = "wood_installed"
 CONF_EMS = "ems_installed"
+# Frischwasserstation SystaExpresso II: erwaermt das Trinkwasser im
+# Durchfluss, statt es zu speichern.
+CONF_EXPRESSO = "expresso_installed"
 
 # Read-only integration: sensors and binary sensors, no writable platform.
 PLATFORMS = [Platform.SENSOR, Platform.BINARY_SENSOR]

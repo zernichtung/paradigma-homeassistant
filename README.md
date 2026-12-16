@@ -69,6 +69,7 @@ The integration connects to the heating controller (Unit ID 1 & Unit ID 2) and p
     * **Pool:** Temp, Flow/Return, Status.
     * **Room Sensors:** Room temperatures for HK1 and HK2.
     * **SystaExpresso (Fresh water):** Heat quantity for DHW and Circulation.
+    * **Fresh Water Station (SystaExpresso II):** DHW outlet, cold water inlet and buffer inlet temperatures, plus the flow rates on the potable and the buffer side (l/min). Note that *DHW Temperature* (input 3) is the top of the buffer, while the actual tap temperature is *Fresh water station DHW outlet*.
 
 #### 🎛️ Setpoints (Read-Only)
 - **Heating Circuits:** target flow temperature for HK1, HK2 and HK3, plus the upper limits configured in the controller.
@@ -102,7 +103,7 @@ Since this repository publishes no GitHub releases, HACS installs the current st
     * **Unit ID:** Default is `1`.
 4.  **Select your installed components:**
     * The integration will try to auto-detect your setup (e.g., HK2, Boiler).
-    * Check or uncheck the boxes for **Solar**, **Heating Circuit 2**, **Heating Circuit 3**, **Pool**, **Room Sensors**, **Boiler**, **Wood/Pellet**, or **Heat Pump / EMS** to enable the respective sensors.
+    * Check or uncheck the boxes for **Solar**, **Heating Circuit 2**, **Heating Circuit 3**, **Pool**, **Room Sensors**, **Boiler**, **Wood/Pellet**, **Heat Pump / EMS**, or **Fresh Water Station** to enable the respective sensors.
 
 > **Note:** You can change these settings at any time by clicking **"Configure"** on the integration entry.
 
@@ -135,6 +136,7 @@ Die Integration verbindet sich mit dem Heizungsregler (Unit ID 1 & Unit ID 2) un
     * **Pool:** Temp, Vorlauf/Rücklauf, Status.
     * **Raumfühler:** Raumtemperaturen für HK1 und HK2 (falls Fernbedienung vorhanden).
     * **SystaExpresso (Frischwasser):** Wärmemengen-Zähler für Trinkwasser und Zirkulation.
+    * **Frischwasserstation (SystaExpresso II):** Austritt Warmwasser, Eintritt Kaltwasser und Eintritt Speicher sowie die Volumenströme auf Trinkwasser- und Speicherseite (l/min). Achtung: *Warmwasser Temperatur* (Input 3) ist der obere Speicherbereich, die tatsächliche Zapftemperatur steht unter *Frischwasserstation Austritt Warmwasser*.
 
 #### 🎛️ Sollwerte (nur Lesen)
 - **Heizkreise:** Soll-Vorlauftemperatur für HK1, HK2 und HK3 sowie die im Regler hinterlegten Maximalwerte.
@@ -169,7 +171,7 @@ Home Assistant neu starten.
     * **Unit ID:** Standard ist `1`.
 4.  **Wählen Sie Ihre installierten Komponenten:**
     * Die Integration versucht, Ihre Hardware (z.B. HK2, Kessel) automatisch zu erkennen.
-    * Setzen oder entfernen Sie Haken bei **Solar**, **Heizkreis 2**, **Heizkreis 3**, **Pool**, **Raumfühler**, **Kessel**, **Holz/Pellet** oder **Wärmepumpe / EMS**, um die entsprechenden Sensoren zu steuern.
+    * Setzen oder entfernen Sie Haken bei **Solar**, **Heizkreis 2**, **Heizkreis 3**, **Pool**, **Raumfühler**, **Kessel**, **Holz/Pellet**, **Wärmepumpe / EMS** oder **Frischwasserstation**, um die entsprechenden Sensoren zu steuern.
 
 > **Hinweis:** Sie können diese Einstellungen jederzeit nachträglich ändern, indem Sie bei der Integration auf **"Konfigurieren"** klicken.
 
