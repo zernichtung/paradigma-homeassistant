@@ -28,6 +28,20 @@ requires.
 - `hacs.json` deliberately has no `zip_release`, so the marketplace installs
   straight from `main`.
 
+## Write down what you learn
+
+The knowledge here was rebuilt once from a chat log already. Do not let that
+happen again.
+
+- Every code change gets a `CHANGES.md` section and a version bump, in the same
+  commit. State what changed and *why*, including what was wrong before.
+- A register meaning that turns out to differ from the vendor documentation goes
+  into `CHANGES.md` as well, with how it was settled.
+- Findings about the plant itself — measurements, decisions, settings the owner
+  changed — belong in the private `heizung/` folder beside this clone, not here.
+
+If a session ends without either, say so rather than leaving it unsaid.
+
 ## Testing
 
 Deploy by copying `custom_components/paradigma/` onto the Home Assistant config
