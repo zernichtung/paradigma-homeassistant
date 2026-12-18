@@ -6,6 +6,13 @@ As required by GPL-3.0 section 5(a), the modifications are listed here.
 
 Base: upstream `main` at commit `3cb967e` (version 2.6.4).
 
+## 2026-12-16 - one decimal for the flow rates of the fresh water station
+
+Input registers 43 and 44 resolve to 0,1 l/min, but Home Assistant renders the
+device class `volume_flow_rate` without decimals unless a sensor says otherwise, so
+a reading of 3,4 l/min appeared as 3. The two sensors now carry
+`suggested_display_precision = 1`, which users can still override per entity.
+
 ## 2026-12-16 - read the fresh water station (SystaExpresso II)
 
 The SystaExpresso II heats the domestic water as it flows through a plate heat

@@ -205,6 +205,12 @@ class ParadigmaSensor(CoordinatorEntity, SensorEntity):
         else:
             self._attr_state_class = None
 
+        # Die Volumenstroeme der Frischwasserstation stehen in 0,1 l/min im
+        # Register. Ohne Vorgabe zeigt Home Assistant sie als ganze Zahlen an
+        # und verschenkt damit die Aufloesung des Geraets.
+        if self._dev_class == SensorDeviceClass.VOLUME_FLOW_RATE:
+            self._attr_suggested_display_precision = 1
+
     @property
     def device_info(self):
         return DeviceInfo(identifiers={(DOMAIN, self._entry_id)}, name="Paradigma Heizung", manufacturer="Paradigma", model="SystaSmartC II")
